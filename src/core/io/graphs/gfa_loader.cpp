@@ -145,7 +145,10 @@ bool GfaLoader::load(ImportedGraph& graph) {
     // GFA 1.1 W (walk) lines. Format:
     //   W  SampleId  HapIndex  SeqId  SeqStart  SeqEnd  Walk
     // Walk uses '>' (forward) / '<' (reverse) prefix per segment, no commas.
-    // Emit as a path named "Sample#Hap#Seq" (PanSN-spec) for panomap's path index.
+    // Emit as a path named "Sample#Hap#Seq" (PanSN-spec) for panomap's path index. A walk
+    // that covers only part of its sequence (SeqStart > 0, as minigraph-cactus writes for
+    // clipped haplotypes) gets ":SeqStart-SeqEnd", so that pieces of one sequence keep
+    // distinct names. Positions on such a path count from SeqStart.
     if (line.rfind("W\t", 0) == 0) {
       auto fields = split_tab(line);
       if (fields.size() < 7) {
@@ -155,6 +158,7 @@ bool GfaLoader::load(ImportedGraph& graph) {
       }
       ImportedPath path;
       path.name = fields[1] + "#" + fields[2] + "#" + fields[3];
+      if (fields[4] != "0" && fields[4] != "*") path.name += ":" + fields[4] + "-" + fields[5];
 
       const std::string& walk = fields[6];
       std::size_t i = 0;
