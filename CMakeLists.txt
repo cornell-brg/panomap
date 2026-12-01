@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(panomap VERSION 0.0.2 LANGUAGES CXX)
+project(panomap VERSION 0.6.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -45,7 +45,7 @@ endif()
 set(PANOMAP_GENERATED_DIR ${CMAKE_CURRENT_BINARY_DIR}/generated)
 file(MAKE_DIRECTORY ${PANOMAP_GENERATED_DIR})
 
-set(PANOMAP_VERSION_STRING "${PROJECT_NAME} ${PROJECT_VERSION} (experimental scaffold)")
+set(PANOMAP_VERSION_STRING "${PROJECT_NAME} ${PROJECT_VERSION}")
 configure_file(
     ${CMAKE_CURRENT_SOURCE_DIR}/include/version.hpp.in
     ${PANOMAP_GENERATED_DIR}/version.hpp
